@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning — Sam Layton</title>
+  <meta name="description" content="A public knowledge base: long-form notes on math, CS, and whatever else is currently being understood.">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/hljs-github.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+  <main class="page wide">
+    <h1 class="page-title">What I'm learning</h1>
+    <p class="page-sub">My working notes — written so that future-me can come back for a refresher and present-you can read along. Every document is downloadable as plain markdown.</p>
+
+    <div class="learn-layout">
+      <nav class="tree-rail" id="tree" aria-label="Document tree"></nav>
+
+      <section class="doc-pane">
+        <div id="doc-welcome" class="doc-welcome">
+          <p>Pick a document from the tree. These are living notes: numbered sections, proofs, code, and the occasional moment of clarity.</p>
+        </div>
+        <div id="doc-head" class="doc-head" hidden>
+          <h2 class="doc-title" id="doc-title"></h2>
+          <span class="doc-meta" id="doc-meta"></span>
+          <a class="btn" id="doc-download" href="#" download>Download .md</a>
+        </div>
+        <article id="doc-body"></article>
+      </section>
+
+      <aside class="toc-rail" id="toc"></aside>
+    </div>
+  </main>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/marked-katex-extension.umd.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/md.js"></script>
+  <script src="assets/js/tree.js"></script>
+  <script src="assets/js/toc.js"></script>
+  <script>
+    (function () {
+      Site.boot("learning").then(function () {
+        return Site.fetchJSON("content/learning/tree.json");
+      }).then(function (tree) {
+        Site.renderTree(tree, document.getElementById("tree"), showDoc);
+      });
+
+      function showDoc(doc) {
+        var head = document.getElementById("doc-head");
+        var welcome = document.getElementById("doc-welcome");
+        var body = document.getElementById("doc-body");
+
+        welcome.hidden = true;
+        head.hidden = false;
+        document.getElementById("doc-title").textContent = doc.name;
+        document.title = doc.name + " — Sam Layton";
+
+        var meta = [];
+        if (doc.updated) meta.push("Updated " + Site.fmtDate(doc.updated));
+        if (doc.words) meta.push(doc.words.toLocaleString() + " words");
+        document.getElementById("doc-meta").textContent = meta.join(" · ");
+
+        var dl = document.getElementById("doc-download");
+        dl.href = doc.path;
+        dl.setAttribute("download", doc.path.split("/").pop());
+
+        body.innerHTML = '<p class="muted">Loading…</p>';
+        Site.fetchText(doc.path).then(function (md) {
+          Site.renderMarkdown(md, body);
+          Site.buildTOC(body, document.getElementById("toc"));
+          window.scrollTo({ top: 0 });
+        }).catch(function (err) {
+          body.innerHTML = '<p class="muted">Could not load this document (' + Site.esc(err.message) + ').</p>';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

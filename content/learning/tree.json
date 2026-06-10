@@ -1,0 +1,50 @@
+{
+  "generated": "2026-06-10T00:00:00Z",
+  "root": [
+    {
+      "type": "folder",
+      "name": "Math",
+      "children": [
+        {
+          "type": "folder",
+          "name": "Topology",
+          "children": [
+            {
+              "type": "doc",
+              "name": "Intro to Topology",
+              "path": "content/learning/Math/Topology/Intro_to_Topology.md",
+              "updated": "2026-05-29",
+              "words": 17450
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Measure Theory",
+          "children": [
+            {
+              "type": "doc",
+              "name": "Measure Theory",
+              "path": "content/learning/Math/Measure Theory/Measure-Theory.md",
+              "updated": "2026-05-29",
+              "words": 16672
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "CS",
+      "children": [
+        {
+          "type": "doc",
+          "name": "C++ Intro",
+          "path": "content/learning/CS/C++ intro.md",
+          "updated": "2026-04-14",
+          "words": 14207
+        }
+      ]
+    }
+  ]
+}

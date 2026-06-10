@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research — Sam Layton</title>
+  <meta name="description" content="Research projects with full technical writeups: architectures, efficiency, and the math underneath.">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/hljs-github.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+  <main class="page">
+    <section id="grid-view">
+      <h1 class="page-title">Research</h1>
+      <p class="page-sub">Independent research and explorations. Each card has a plain-language version; click through for the full technical story.</p>
+
+      <div class="grid-controls">
+        <input type="search" id="search" placeholder="Search research…" aria-label="Search research">
+        <div class="sort-toggle">
+          <button data-sort="recent" class="on">Recent</button>
+          <button data-sort="curated">Curated</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="grid"></div>
+    </section>
+
+    <section id="detail-view" hidden>
+      <a class="back-link" href="research.html">&larr; All research</a>
+      <div class="detail-head">
+        <h1 id="detail-title"></h1>
+        <span class="muted" id="detail-meta"></span>
+      </div>
+      <div class="detail-actions" id="detail-actions"></div>
+      <article id="detail-body"></article>
+    </section>
+  </main>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/marked-katex-extension.umd.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/md.js"></script>
+  <script src="assets/js/cards.js"></script>
+  <script>
+    (function () {
+      var slug = new URLSearchParams(location.search).get("p");
+
+      Site.boot("research").then(function () {
+        return Promise.all([
+          Site.fetchJSON("content/research/research.json"),
+          Site.fetchJSON("content/projects/projects.json").catch(function () { return { items: [] }; })
+        ]);
+      }).then(function (res) {
+        var research = res[0].items || [];
+        var projects = res[1].items || [];
+
+        if (slug) {
+          var item = research.concat(projects).find(function (it) { return it.slug === slug; });
+          if (item && item.doc) { showDetail(item); return; }
+        }
+        showGrid(research);
+      });
+
+      function showGrid(items) {
+        document.getElementById("grid-view").hidden = false;
+        Site.renderCards(items, document.getElementById("grid"), {
+          searchInput: document.getElementById("search"),
+          sortButtons: Array.prototype.slice.call(document.querySelectorAll(".sort-toggle button")),
+          detailHref: "research.html?p="
+        });
+      }
+
+      function showDetail(item) {
+        document.getElementById("grid-view").hidden = true;
+        var view = document.getElementById("detail-view");
+        view.hidden = false;
+
+        document.title = item.title + " — Sam Layton";
+        document.getElementById("detail-title").textContent = item.title;
+
+        var meta = [];
+        if (item.date) meta.push(Site.fmtDate(item.date));
+        if (item.status) meta.push(item.status);
+        document.getElementById("detail-meta").textContent = meta.join(" · ");
+
+        var actions = "";
+        if (item.repo) actions += '<a class="btn" href="' + Site.esc(item.repo) + '" target="_blank" rel="noopener">View on GitHub</a>';
+        if (item.downloadUrl) actions += '<a class="btn" href="' + Site.esc(item.downloadUrl) + '">Download repo (.zip)</a>';
+        actions += '<a class="btn" href="' + Site.esc(item.doc) + '" download>Download writeup (.md)</a>';
+        document.getElementById("detail-actions").innerHTML = actions;
+
+        var body = document.getElementById("detail-body");
+        body.innerHTML = '<p class="muted">Loading…</p>';
+        Site.fetchText(item.doc).then(function (md) {
+          Site.renderMarkdown(md, body);
+        }).catch(function (err) {
+          body.innerHTML = '<p class="muted">Could not load the writeup (' + Site.esc(err.message) + ').</p>';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sam Layton</title>
+  <meta name="description" content="Sam Layton — ML research, projects, and a public notebook of what I'm learning.">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/hljs-github.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+  <main class="page">
+    <section class="about-hero">
+      <img class="headshot" src="assets/img/headshot.jpg" alt="Sam Layton">
+      <div class="about-bio">
+        <h1 id="bio-name">Sam Layton</h1>
+        <p class="tagline" id="bio-tagline"></p>
+        <div id="bio-body"></div>
+      </div>
+    </section>
+
+    <section class="spotlight" id="spotlight"></section>
+
+    <section class="thinking-strip" id="thinking-strip" hidden>
+      <div>
+        <div class="lead">What I'm thinking about</div>
+        <div class="sub">Longer-form ideas live on Substack. Some of them are even good.</div>
+      </div>
+      <a class="btn primary" id="substack-link" href="#" target="_blank" rel="noopener">Read on Substack</a>
+    </section>
+  </main>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/marked-katex-extension.umd.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/md.js"></script>
+  <script>
+    (function () {
+      Site.boot("about").then(function (cfg) {
+        document.getElementById("bio-name").textContent = cfg.name;
+        document.getElementById("bio-tagline").textContent = cfg.tagline || "";
+        document.title = cfg.name;
+
+        if (cfg.substackUrl) {
+          var strip = document.getElementById("thinking-strip");
+          strip.hidden = false;
+          document.getElementById("substack-link").href = cfg.substackUrl;
+        }
+
+        Site.fetchText("content/about.md").then(function (md) {
+          Site.renderMarkdown(md, document.getElementById("bio-body"));
+        });
+
+        renderSpotlight(cfg);
+      });
+
+      function tile(kicker, title, desc, href, extra) {
+        return '<a class="tile" href="' + href + '">' +
+          '<span class="kicker">' + Site.esc(kicker) + "</span>" +
+          '<span class="title">' + Site.esc(title) + "</span>" +
+          '<span class="desc">' + Site.esc(desc) + "</span>" +
+          (extra || "") + "</a>";
+      }
+
+      function renderSpotlight(cfg) {
+        var mount = document.getElementById("spotlight");
+        var sp = cfg.spotlight || {};
+
+        Promise.all([
+          Site.fetchJSON("content/research/research.json").catch(function () { return { items: [] }; }),
+          Site.fetchJSON("content/projects/projects.json").catch(function () { return { items: [] }; })
+        ]).then(function (res) {
+          var research = res[0].items || [];
+          var projects = res[1].items || [];
+          var tiles = [];
+
+          /* 1 — most recent work (configured slug, else newest research) */
+          var work = null;
+          if (sp.recentWork && sp.recentWork.slug) {
+            var pool = sp.recentWork.section === "projects" ? projects : research;
+            work = pool.find(function (it) { return it.slug === sp.recentWork.slug; });
+          }
+          if (!work) {
+            work = research.slice().sort(function (a, b) {
+              return (b.date || "").localeCompare(a.date || "");
+            })[0];
+          }
+          if (work) {
+            var workHref = (sp.recentWork && sp.recentWork.section === "projects")
+              ? "projects.html"
+              : "research.html?p=" + encodeURIComponent(work.slug);
+            tiles.push(tile("Latest work", work.title, work.description, workHref));
+          }
+
+          /* 2 — from the notebook (configured doc link into learning) */
+          if (sp.recentIdea && sp.recentIdea.path) {
+            var hash = sp.recentIdea.path.replace(/^content\/learning\//, "");
+            tiles.push(tile(
+              "From the notebook",
+              sp.recentIdea.title || "Recent notes",
+              sp.recentIdea.blurb || "The most recent thing I sat down and made myself actually understand.",
+              "learning.html#" + encodeURIComponent(hash).replace(/%2F/g, "/")
+            ));
+          }
+
+          /* 3 — random project; the die re-rolls per page load */
+          var candidates = projects.concat(research).filter(function (it) { return it.featured; });
+          if (!candidates.length) candidates = projects.concat(research);
+          if (candidates.length) {
+            var pick = candidates[Math.floor(Math.random() * candidates.length)];
+            var href = pick.doc ? "research.html?p=" + encodeURIComponent(pick.slug) : (pick.repo || "projects.html");
+            tiles.push(tile("Roll the dice", pick.title, pick.description, href));
+          }
+
+          mount.innerHTML = tiles.join("");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
