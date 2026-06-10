@@ -58,10 +58,21 @@
     });
   }
 
+  /* Sanitize marked's output before it touches the DOM. marked does NOT
+     strip raw HTML, so a doc containing <img onerror=...> or <script> would
+     otherwise run. DOMPurify removes script/event-handler vectors while
+     leaving KaTeX's spans/MathML and highlight.js markup intact. */
+  function sanitize(html) {
+    return DOMPurify.sanitize(html, {
+      USE_PROFILES: { html: true, svg: true, mathMl: true },
+      ADD_ATTR: ["target"]
+    });
+  }
+
   /* Renders markdown into containerEl; returns the container. */
   window.Site.renderMarkdown = function (mdText, containerEl) {
     containerEl.classList.add("prose");
-    containerEl.innerHTML = marked.parse(mdText);
+    containerEl.innerHTML = sanitize(marked.parse(mdText));
     highlightAll(containerEl);
     assignHeadingIds(containerEl);
     return containerEl;
