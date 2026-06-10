@@ -1,5 +1,5 @@
 {
-  "version": "2026-06-10T21:53:26.552Z",
+  "version": "2026-06-10T22:07:45.083Z",
   "name": "Sam Layton",
   "tagline": "ML research, first-principles learning, and things built fast.",
   "github": "samlayton99",
@@ -12,9 +12,9 @@
     },
     "recentIdea": {
       "section": "learning",
-      "path": "content/learning/Math/Topology/Intro_to_Topology.md",
-      "title": "Intro to Topology",
-      "blurb": "Open balls, open sets, and why continuity was never really about epsilon and delta."
+      "path": "content/learning/CS/The Agent Stack, From the Metal Up.md",
+      "title": "The Agent Stack, From the Metal Up",
+      "blurb": "What actually happens between a transistor and a coding agent — 27,000 words of making sure I am not hand-waving."
     },
     "randomProjectPool": []
   }

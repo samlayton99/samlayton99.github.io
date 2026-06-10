@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-10T21:51:07.638Z",
+  "generated": "2026-06-10T22:00:17.477Z",
   "root": [
     {
       "type": "folder",
@@ -30,6 +30,32 @@
               "words": 16672
             }
           ]
+        },
+        {
+          "type": "folder",
+          "name": "Geometry",
+          "children": [
+            {
+              "type": "doc",
+              "name": "Curves, Surfaces, and the Theorema Egregium",
+              "path": "content/learning/Math/Geometry/Curves, Surfaces, Theorema Egregium.md",
+              "updated": "2026-04-25",
+              "words": 4710
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Lean",
+          "children": [
+            {
+              "type": "doc",
+              "name": "Lean and Dependent Type Theory",
+              "path": "content/learning/Math/Lean/Lean Theory.md",
+              "updated": "2026-06-01",
+              "words": 5764
+            }
+          ]
         }
       ]
     },
@@ -50,6 +76,20 @@
           "path": "content/learning/CS/Python Dataclasses.md",
           "updated": "2026-04-14",
           "words": 1229
+        },
+        {
+          "type": "doc",
+          "name": "The Agent Stack, From the Metal Up",
+          "path": "content/learning/CS/The Agent Stack, From the Metal Up.md",
+          "updated": "2026-06-10",
+          "words": 27475
+        },
+        {
+          "type": "doc",
+          "name": "Silicon to Web",
+          "path": "content/learning/CS/Silicon-to-Web-Textbook.md",
+          "updated": "2026-04-14",
+          "words": 6053
         }
       ]
     }

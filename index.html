@@ -59,7 +59,8 @@
       });
 
       function tile(kicker, title, desc, href, extra) {
-        return '<a class="tile" href="' + href + '">' +
+        var external = /^https?:\/\//.test(href) ? ' target="_blank" rel="noopener"' : "";
+        return '<a class="tile" href="' + href + '"' + external + ">" +
           '<span class="kicker">' + Site.esc(kicker) + "</span>" +
           '<span class="title">' + Site.esc(title) + "</span>" +
           '<span class="desc">' + Site.esc(desc) + "</span>" +

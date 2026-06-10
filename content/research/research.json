@@ -9,7 +9,7 @@
         "parameter-efficiency",
         "geometry"
       ],
-      "image": null,
+      "image": "content/research/images/origami-nets.gif",
       "repo": "https://github.com/samlayton99/Origami-Nets",
       "downloadUrl": "https://github.com/samlayton99/Origami-Nets/archive/refs/heads/main.zip",
       "featured": true,
@@ -26,7 +26,7 @@
         "optimization",
         "mlps"
       ],
-      "image": null,
+      "image": "content/research/images/precision-mlps.png",
       "repo": "https://github.com/samlayton99/precision-mlps",
       "downloadUrl": "https://github.com/samlayton99/precision-mlps/archive/refs/heads/main.zip",
       "featured": true,
@@ -84,6 +84,25 @@
       "date": "2025-03-05",
       "doc": null,
       "status": "complete"
+    },
+    {
+      "slug": "map-of-mathematics",
+      "title": "Map Of Mathematics",
+      "description": "A Lean-verifiable directed acyclic graph of all known mathematical theorems and definitions, where axioms are roots, proofs are edges, and an AI research companion helps locate, assess, and integrate new work.",
+      "tags": [
+        "mathematics",
+        "graph-theory",
+        "lean-prover",
+        "formal-verification",
+        "knowledge-graph"
+      ],
+      "image": null,
+      "repo": "https://github.com/samlayton99/Map_Of_Mathematics",
+      "downloadUrl": "https://github.com/samlayton99/Map_Of_Mathematics/archive/refs/heads/main.zip",
+      "featured": true,
+      "date": "2026-06-10",
+      "doc": null,
+      "status": "active"
     }
   ]
 }
