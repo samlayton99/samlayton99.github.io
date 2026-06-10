@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-10T00:00:00Z",
+  "generated": "2026-06-10T21:51:07.638Z",
   "root": [
     {
       "type": "folder",
@@ -13,7 +13,7 @@
               "type": "doc",
               "name": "Intro to Topology",
               "path": "content/learning/Math/Topology/Intro_to_Topology.md",
-              "updated": "2026-05-29",
+              "updated": "2026-05-30",
               "words": 17450
             }
           ]
@@ -43,6 +43,13 @@
           "path": "content/learning/CS/C++ intro.md",
           "updated": "2026-04-14",
           "words": 14207
+        },
+        {
+          "type": "doc",
+          "name": "Python Dataclasses",
+          "path": "content/learning/CS/Python Dataclasses.md",
+          "updated": "2026-04-14",
+          "words": 1229
         }
       ]
     }

@@ -1,12 +1,15 @@
 {
-  "version": "2026-06-10T00:00:00Z",
+  "version": "2026-06-10T21:53:26.552Z",
   "name": "Sam Layton",
   "tagline": "ML research, first-principles learning, and things built fast.",
   "github": "samlayton99",
   "email": "samlayton99@gmail.com",
   "substackUrl": "https://substack.com/@samlayton99",
   "spotlight": {
-    "recentWork": { "section": "research", "slug": "origami-nets" },
+    "recentWork": {
+      "section": "research",
+      "slug": "origami-nets"
+    },
     "recentIdea": {
       "section": "learning",
       "path": "content/learning/Math/Topology/Intro_to_Topology.md",

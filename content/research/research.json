@@ -4,7 +4,11 @@
       "slug": "origami-nets",
       "title": "Origami Nets",
       "description": "Neural networks that fold data across learnable hyperplanes instead of multiplying big matrices — matching MLP performance with up to 90% fewer parameters.",
-      "tags": ["architectures", "parameter-efficiency", "geometry"],
+      "tags": [
+        "architectures",
+        "parameter-efficiency",
+        "geometry"
+      ],
       "image": null,
       "repo": "https://github.com/samlayton99/Origami-Nets",
       "downloadUrl": "https://github.com/samlayton99/Origami-Nets/archive/refs/heads/main.zip",
@@ -17,7 +21,11 @@
       "slug": "precision-mlps",
       "title": "Precision MLPs",
       "description": "An explicit construction shows MLPs can approximate functions to machine epsilon. The open question this repo chases: can an optimizer learn what the construction builds by hand?",
-      "tags": ["approximation-theory", "optimization", "mlps"],
+      "tags": [
+        "approximation-theory",
+        "optimization",
+        "mlps"
+      ],
       "image": null,
       "repo": "https://github.com/samlayton99/precision-mlps",
       "downloadUrl": "https://github.com/samlayton99/precision-mlps/archive/refs/heads/main.zip",
@@ -30,7 +38,11 @@
       "slug": "nueralese",
       "title": "Nueralese",
       "description": "A token compression framework that builds condensed codebooks for arbitrary sequences — shorter contexts, same information.",
-      "tags": ["token-compression", "llms", "efficiency"],
+      "tags": [
+        "token-compression",
+        "llms",
+        "efficiency"
+      ],
       "image": null,
       "repo": "https://github.com/samlayton99/Nueralese",
       "downloadUrl": "https://github.com/samlayton99/Nueralese/archive/refs/heads/main.zip",
@@ -43,7 +55,11 @@
       "slug": "fourier-momentum",
       "title": "Fourier Momentum",
       "description": "Momentum trading strategies passed through the FFT: filtering price series to low-frequency components cuts volatility while keeping returns.",
-      "tags": ["quant-finance", "signal-processing", "fft"],
+      "tags": [
+        "quant-finance",
+        "signal-processing",
+        "fft"
+      ],
       "image": null,
       "repo": "https://github.com/samlayton99/Fourier-Momentum",
       "downloadUrl": "https://github.com/samlayton99/Fourier-Momentum/archive/refs/heads/main.zip",
@@ -56,7 +72,11 @@
       "slug": "deep-learning-survey",
       "title": "Deep Learning Survey",
       "description": "A nine-part, build-it-yourself survey of modern deep learning — PyTorch through CNNs, U-Nets, and transformers — written for people who want to actually use it.",
-      "tags": ["deep-learning", "pytorch", "education"],
+      "tags": [
+        "deep-learning",
+        "pytorch",
+        "education"
+      ],
       "image": null,
       "repo": "https://github.com/samlayton99/deep-learning-survey",
       "downloadUrl": "https://github.com/samlayton99/deep-learning-survey/archive/refs/heads/main.zip",

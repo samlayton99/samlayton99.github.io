@@ -4,7 +4,11 @@
       "slug": "claude-sessions",
       "title": "claude-sessions",
       "description": "A session manager for Claude Code: list, search, and delete sessions from a slash command. Fills a gap the CLI itself doesn't cover.",
-      "tags": ["claude-code", "cli", "developer-tools"],
+      "tags": [
+        "claude-code",
+        "cli",
+        "developer-tools"
+      ],
       "image": null,
       "repo": "https://github.com/samlayton99/claude-sessions",
       "downloadUrl": "https://github.com/samlayton99/claude-sessions/archive/refs/heads/main.zip",
@@ -16,7 +20,11 @@
       "slug": "imessage-mcp",
       "title": "iMessage MCP",
       "description": "An MCP server that lets agents read, search, and categorize your iMessages — useful triage for anyone whose unread count has its own gravity.",
-      "tags": ["mcp", "agents", "macos"],
+      "tags": [
+        "mcp",
+        "agents",
+        "macos"
+      ],
       "image": null,
       "repo": "https://github.com/samlayton99/imessage-mcp",
       "downloadUrl": "https://github.com/samlayton99/imessage-mcp/archive/refs/heads/main.zip",
@@ -28,7 +36,11 @@
       "slug": "rocket-man",
       "title": "Rocket Man",
       "description": "Kalman filtering and LQG control for a 3D position-velocity system: state estimation under noise, Riccati equations, and trajectory animations.",
-      "tags": ["control-theory", "kalman-filter", "simulation"],
+      "tags": [
+        "control-theory",
+        "kalman-filter",
+        "simulation"
+      ],
       "image": null,
       "repo": "https://github.com/samlayton99/Rocket-Man",
       "downloadUrl": "https://github.com/samlayton99/Rocket-Man/archive/refs/heads/main.zip",
@@ -40,7 +52,11 @@
       "slug": "rl-search-and-rescue",
       "title": "RL Search and Rescue",
       "description": "A reinforcement learning environment for optimizing hive-mind drone swarms in search-and-rescue scenarios.",
-      "tags": ["reinforcement-learning", "swarms", "simulation"],
+      "tags": [
+        "reinforcement-learning",
+        "swarms",
+        "simulation"
+      ],
       "image": null,
       "repo": "https://github.com/samlayton99/RL_Search_and_Rescue",
       "downloadUrl": "https://github.com/samlayton99/RL_Search_and_Rescue/archive/refs/heads/main.zip",
